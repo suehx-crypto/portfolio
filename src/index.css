@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  
+  --color-brand-bg: #f9f8f6;
+  --color-brand-ink: #1a1a1a;
+  --color-brand-muted: #666666;
+  --color-brand-border: rgba(26, 26, 26, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-ink font-sans antialiased;
+  }
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+/* Custom layout patterns from the reference image */
+.section-label {
+  @apply text-[10px] uppercase tracking-[0.2em] font-medium text-brand-muted mb-4 md:mb-0;
+}
+
+.hero-name {
+  @apply text-6xl md:text-8xl leading-[0.9] font-serif tracking-tight;
+}
+
+.circular-cta {
+  @apply w-48 h-48 rounded-full border border-brand-ink/20 flex flex-col items-center justify-center relative overflow-hidden transition-all duration-500 hover:border-brand-ink hover:scale-105;
+}
+
+.reveal-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  @apply gap-8 py-12 border-b border-brand-border;
+}
+
+@media (max-width: 768px) {
+  .reveal-grid {
+    grid-template-columns: 1fr;
+    @apply gap-4 py-8;
+  }
+}
